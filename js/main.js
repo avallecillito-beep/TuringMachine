@@ -10,7 +10,8 @@ let customConfig = null;
 const defaultInputs = {
     binary: "1011",
     addition: "111011",
-    multiplication: "11101111"
+    multiplication: "11101111",
+    ww: "101#101"
 };
 
 const machineOptions = document.querySelectorAll(
@@ -18,6 +19,7 @@ const machineOptions = document.querySelectorAll(
 );
 
 const inputString = document.getElementById("input_string");
+const inputExample = document.getElementById("input-example");
 
 async function loadPresets() {
 
@@ -181,6 +183,7 @@ async function main() {
             const selected = getSelectedMachine();
 
             inputString.value = defaultInputs[selected];
+            inputExample.textContent = `Example: ${defaultInputs[selected]}`;
 
             initializeMachine();
 

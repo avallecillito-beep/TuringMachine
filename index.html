@@ -33,9 +33,8 @@
 
             <p class="guide-definition">
                 A <strong>Turing Machine</strong> is a model 
-                ofcomputation that reads and writes symbols on atape, 
-                following a set of rules. This machines can onlyread 
-                1 or 0 symbols, and the tape is infinite in both directions.
+                of computation that reads and writes symbols on a tape
+                using a set of rules. The tape extends in both directions.
             </p>
 
             <div class="guide-steps">
@@ -96,6 +95,12 @@
                 <small>111011 → 11111</small>
             </div>
 
+            <div class="preset-info" data-preset="ww">
+                <h4>w#w</h4>
+                <p>Compares two binary strings separated by one #. It marks matching bits as X, from left to right.</p>
+                <small>101#101 accepts. 101#100 rejects. # accepts two empty strings.</small>
+            </div>
+
             <div class="preset-info" data-preset="custom">
                 <h4>Custom Turing Machine</h4>
                 <p>Loaded from a JSON configuration file.</p>
@@ -149,6 +154,14 @@
                     <label for="machine3">
                         <strong>Unary Addition</strong>
                         <small>Adds two unary numbers</small>
+                    </label>
+                </div>
+
+                <div class="machine-option">
+                    <input type="radio" name="machine" id="machine4" value="ww">
+                    <label for="machine4">
+                        <strong>w#w</strong>
+                        <small>Checks whether two binary strings match</small>
                     </label>
                 </div>
 

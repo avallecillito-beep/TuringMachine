@@ -17,7 +17,7 @@ For this final project, we developed an interactive Turing Machine simulator in 
 
 - Configurable deterministic, single-tape Turing Machine engine
 - JSON-based definitions with validation
-- Binary Increment, Unary Addition, and Unary Multiplication presets in `public/presets.json`
+- Binary Increment, Unary Addition, Unary Multiplication, and `w#w` presets in `public/presets.json`
 - Browser GUI with tape visualization, head position, machine information, playback controls, and execution trace
 - Node.js CLI with an automatic run summary, an interactive ASCII tape view for each step, and custom JSON loading
 - Configurable maximum-step limit to prevent unlimited execution
@@ -52,6 +52,8 @@ node CLI/terminal.js
 ```
 
 Try Binary Increment with `111` to get `1000`, or Unary Multiplication with `11101111` to multiply 3 by 4 and get twelve `1`s. Multiplication uses `0` as the separator and supports nonnegative operands.
+
+The `w#w` preset accepts two identical binary strings separated by a single `#`. Try `101#101` (accept), `101#100` (reject), or `#` (two empty strings, accept).
 
 ## Architecture
 

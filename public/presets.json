@@ -228,6 +228,71 @@
                 "#": {"write": "_", "move": "R", "nextState": "q_accept"}
             }
         }
-    }
+    },
 
+    "ww": {
+        "name": "w#w",
+        "description": "Accepts two identical binary strings separated by one #. Marks matching pairs from left to right.",
+
+        "states": [
+            "q_pick_left", "q_seek_0", "q_seek_1", "q_match_0", "q_match_1",
+            "q_rewind", "q_check_right", "q_accept", "q_reject"
+        ],
+        "inputAlphabet": ["0", "1", "#"],
+        "tapeAlphabet": ["0", "1", "#", "X", "_"],
+        "blank": "_",
+        "startState": "q_pick_left",
+        "acceptState": "q_accept",
+        "rejectState": "q_reject",
+
+        "transitions": {
+            "q_pick_left": {
+                "0": {"write": "X", "move": "R", "nextState": "q_seek_0"},
+                "1": {"write": "X", "move": "R", "nextState": "q_seek_1"},
+                "#": {"write": "#", "move": "R", "nextState": "q_check_right"},
+                "X": {"write": "X", "move": "R", "nextState": "q_pick_left"},
+                "_": {"write": "_", "move": "S", "nextState": "q_reject"}
+            },
+            "q_seek_0": {
+                "0": {"write": "0", "move": "R", "nextState": "q_seek_0"},
+                "1": {"write": "1", "move": "R", "nextState": "q_seek_0"},
+                "#": {"write": "#", "move": "R", "nextState": "q_match_0"},
+                "_": {"write": "_", "move": "S", "nextState": "q_reject"}
+            },
+            "q_seek_1": {
+                "0": {"write": "0", "move": "R", "nextState": "q_seek_1"},
+                "1": {"write": "1", "move": "R", "nextState": "q_seek_1"},
+                "#": {"write": "#", "move": "R", "nextState": "q_match_1"},
+                "_": {"write": "_", "move": "S", "nextState": "q_reject"}
+            },
+            "q_match_0": {
+                "0": {"write": "X", "move": "L", "nextState": "q_rewind"},
+                "1": {"write": "1", "move": "S", "nextState": "q_reject"},
+                "#": {"write": "#", "move": "S", "nextState": "q_reject"},
+                "X": {"write": "X", "move": "R", "nextState": "q_match_0"},
+                "_": {"write": "_", "move": "S", "nextState": "q_reject"}
+            },
+            "q_match_1": {
+                "0": {"write": "0", "move": "S", "nextState": "q_reject"},
+                "1": {"write": "X", "move": "L", "nextState": "q_rewind"},
+                "#": {"write": "#", "move": "S", "nextState": "q_reject"},
+                "X": {"write": "X", "move": "R", "nextState": "q_match_1"},
+                "_": {"write": "_", "move": "S", "nextState": "q_reject"}
+            },
+            "q_rewind": {
+                "0": {"write": "0", "move": "L", "nextState": "q_rewind"},
+                "1": {"write": "1", "move": "L", "nextState": "q_rewind"},
+                "#": {"write": "#", "move": "L", "nextState": "q_rewind"},
+                "X": {"write": "X", "move": "L", "nextState": "q_rewind"},
+                "_": {"write": "_", "move": "R", "nextState": "q_pick_left"}
+            },
+            "q_check_right": {
+                "0": {"write": "0", "move": "S", "nextState": "q_reject"},
+                "1": {"write": "1", "move": "S", "nextState": "q_reject"},
+                "#": {"write": "#", "move": "S", "nextState": "q_reject"},
+                "X": {"write": "X", "move": "R", "nextState": "q_check_right"},
+                "_": {"write": "_", "move": "S", "nextState": "q_accept"}
+            }
+        }
+    }
 }
