@@ -5,11 +5,11 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-
+
 
     <title>Turing Machine Simulator</title>
-  <script type="module" crossorigin src="/assets/index-CU3qdjqG.js"></script>
-  <link rel="stylesheet" crossorigin href="/assets/index-Nt11nseW.css">
+  <script type="module" crossorigin src="/assets/index-Cj_xtvVz.js"></script>
+  <link rel="stylesheet" crossorigin href="/assets/index-frkjBBwh.css">
 </head>
 
 <body>
@@ -102,6 +102,11 @@
                 <small>101#101 accepts. 101#100 rejects. # accepts two empty strings.</small>
             </div>
 
+            <div class="preset-info" data-preset="busyBeaver">
+                <h4>Busy Beaver</h4>
+                <p>The two-state Busy Beaver starts with a blank tape and halts after six steps, leaving four 1s.</p>
+            </div>
+
             <div class="preset-info" data-preset="custom">
                 <h4>Custom Turing Machine</h4>
                 <p>Loaded from a JSON configuration file.</p>
@@ -163,6 +168,14 @@
                     <label for="machine4">
                         <strong>w#w</strong>
                         <small>Checks whether two binary strings match</small>
+                    </label>
+                </div>
+
+                <div class="machine-option">
+                    <input type="radio" name="machine" id="machine5" value="busyBeaver">
+                    <label for="machine5">
+                        <strong>Busy Beaver</strong>
+                        <small>Writes four 1s in six steps</small>
                     </label>
                 </div>
 
@@ -383,7 +396,7 @@
         </section>
 
     </main>
-
+
 
 </body>
 </html>

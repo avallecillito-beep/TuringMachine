@@ -294,5 +294,29 @@
                 "_": {"write": "_", "move": "S", "nextState": "q_accept"}
             }
         }
+    },
+
+    "busyBeaver": {
+        "name": "Busy Beaver",
+        "description": "Leave the input empty. The two-state Busy Beaver halts in six steps with four 1s on the tape.",
+
+        "states": ["A", "B", "q_accept", "q_reject"],
+        "inputAlphabet": [],
+        "tapeAlphabet": ["_", "1"],
+        "blank": "_",
+        "startState": "A",
+        "acceptState": "q_accept",
+        "rejectState": "q_reject",
+
+        "transitions": {
+            "A": {
+                "_": {"write": "1", "move": "R", "nextState": "B"},
+                "1": {"write": "1", "move": "L", "nextState": "B"}
+            },
+            "B": {
+                "_": {"write": "1", "move": "L", "nextState": "A"},
+                "1": {"write": "1", "move": "S", "nextState": "q_accept"}
+            }
+        }
     }
 }

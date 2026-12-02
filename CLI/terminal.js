@@ -18,7 +18,8 @@ const machineOptions = {
     "1": "binary",
     "2": "addition",
     "3": "multiplication",
-    "4": "ww"
+    "4": "ww",
+    "5": "busyBeaver"
 };
 
 // Check if the machine has stopped
@@ -49,8 +50,9 @@ function showMenu() {
     console.log("2. Unary Addition");
     console.log("3. Integer Multiplication");
     console.log("4. w#w");
-    console.log("5. Load Custom JSON");
-    console.log("6. Exit");
+    console.log("5. Busy Beaver");
+    console.log("6. Load Custom JSON");
+    console.log("7. Exit");
 }
 
 // Display a window around the tape head
@@ -299,10 +301,10 @@ async function main() {
 
                 await initializeMachine(config);
 
-            } else if (choice === "5") {
+            } else if (choice === "6") {
                 await loadCustomMachine();
 
-            } else if (choice === "6") {
+            } else if (choice === "7") {
                 console.log("\nExiting simulator...");
                 running = false;
 

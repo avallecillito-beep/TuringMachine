@@ -287,6 +287,11 @@ main:has(#machine4:checked):not(.custom-mode)
     display: block;
 }
 
+main:has(#machine5:checked):not(.custom-mode)
+.preset-info[data-preset="busyBeaver"] {
+    display: block;
+}
+
 /* Custom mode */
 
 main.custom-mode .preset-info {
