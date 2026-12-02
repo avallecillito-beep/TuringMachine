@@ -19,7 +19,7 @@ For this final project, we developed an interactive Turing Machine simulator in 
 - JSON-based definitions with validation
 - Binary Increment, Unary Addition, Unary Multiplication, `w#w`, and Busy Beaver presets in `public/presets.json`
 - Browser GUI with tape visualization, head position, machine information, playback controls, and execution trace
-- Node.js CLI with an automatic run summary, an interactive ASCII tape view for each step, and custom JSON loading
+- Node.js CLI with an ASCII tape, head position, state, and transition details at each step in both automatic and interactive modes, plus custom JSON loading
 - Configurable maximum-step limit to prevent unlimited execution
 
 ## Setup
