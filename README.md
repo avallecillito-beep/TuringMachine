@@ -57,6 +57,10 @@ The `w#w` preset accepts two identical binary strings separated by a single `#`.
 
 Select **Busy Beaver** and leave the input empty. The two-state machine starts on a blank tape and reaches `q_accept` in six steps with `1111` on the tape. The simulator uses `_` for the blank symbol shown as `0` in [The Busy Beaver Frontier, Figure 1](https://www.cs.umd.edu/users/gasarch/open/busybeaver.pdf#page=3).
 
+## Running Tests
+
+Run `npm test` from the project root. Node's built-in test runner checks preset results, the Busy Beaver trace, input validation, missing transitions, and the step limit.
+
 ## Architecture
 
 ```text
