@@ -17,9 +17,7 @@ const presetsPath = new URL("../public/presets.json", import.meta.url);
 const machineOptions = {
     "1": "binary",
     "2": "addition",
-    "3": "multiplication",
-    "4": "ww",
-    "5": "busyBeaver"
+    "3": "multiplication"
 };
 
 // Check if the machine has stopped
@@ -49,10 +47,8 @@ function showMenu() {
     console.log("1. Binary Increment");
     console.log("2. Unary Addition");
     console.log("3. Integer Multiplication");
-    console.log("4. w#w");
-    console.log("5. Busy Beaver");
-    console.log("6. Load Custom JSON");
-    console.log("7. Exit");
+    console.log("4. Load Custom JSON");
+    console.log("5. Exit");
 }
 
 // Display a window around the tape head
@@ -289,10 +285,10 @@ async function main() {
 
                 await initializeMachine(config);
 
-            } else if (choice === "6") {
+            } else if (choice === "4") {
                 await loadCustomMachine();
 
-            } else if (choice === "7") {
+            } else if (choice === "5") {
                 console.log("\nExiting simulator...");
                 running = false;
 

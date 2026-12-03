@@ -10,9 +10,7 @@ let customConfig = null;
 const defaultInputs = {
     binary: "1011",
     addition: "111011",
-    multiplication: "11101111",
-    ww: "101#101",
-    busyBeaver: ""
+    multiplication: "11101111"
 };
 
 const machineOptions = document.querySelectorAll(
@@ -185,9 +183,7 @@ async function main() {
 
             const defaultInput = defaultInputs[selected];
             inputString.value = defaultInput;
-            inputExample.textContent = defaultInput === ""
-                ? "Leave the input empty for a blank tape."
-                : `Example: ${defaultInput}`;
+            inputExample.textContent = `Example: ${defaultInput}`;
 
             initializeMachine();
 

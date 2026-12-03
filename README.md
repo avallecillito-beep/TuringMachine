@@ -17,7 +17,7 @@ For this final project, we developed an interactive Turing Machine simulator in 
 
 - Configurable deterministic, single-tape Turing Machine engine
 - JSON-based definitions with validation
-- Binary Increment, Unary Addition, Unary Multiplication, `w#w`, and Busy Beaver presets in `public/presets.json`
+- Binary Increment, Unary Addition, and Unary Multiplication presets in `public/presets.json`
 - Browser GUI with tape visualization, head position, machine information, playback controls, and execution trace
 - Node.js CLI with an ASCII tape, head position, state, and transition details at each step in both automatic and interactive modes, plus custom JSON loading
 - Configurable maximum-step limit to prevent unlimited execution
@@ -53,13 +53,9 @@ node CLI/terminal.js
 
 Try Binary Increment with `111` to get `1000`, or Unary Multiplication with `11101111` to multiply 3 by 4 and get twelve `1`s. Multiplication uses `0` as the separator and supports nonnegative operands.
 
-The `w#w` preset accepts two identical binary strings separated by a single `#`. Try `101#101` (accept), `101#100` (reject), or `#` (two empty strings, accept).
-
-Select **Busy Beaver** and leave the input empty. The two-state machine starts on a blank tape and reaches `q_accept` in six steps with `1111` on the tape. The simulator uses `_` for the blank symbol shown as `0` in [The Busy Beaver Frontier, Figure 1](https://www.cs.umd.edu/users/gasarch/open/busybeaver.pdf#page=3).
-
 ## Running Tests
 
-Run `npm test` from the project root. Node's built-in test runner checks preset results, the Busy Beaver trace, input validation, missing transitions, and the step limit.
+Run `npm test` from the project root. Node's built-in test runner checks preset results, transition traces, input validation, missing transitions, and the step limit.
 
 ## Architecture
 
