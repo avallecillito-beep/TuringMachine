@@ -17,21 +17,45 @@ For this final project, we developed an interactive Turing Machine simulator in 
 
 - Configurable deterministic, single-tape Turing Machine engine
 - JSON-based definitions with validation
-- Binary Increment, Unary Addition, and Unary Multiplication presets
+- Binary Increment, Unary Addition, and Unary Multiplication presets in `public/presets.json`
 - Browser GUI with tape visualization, head position, machine information, playback controls, and execution trace
-- Node.js CLI with automatic and step-by-step execution, ASCII tape view, and custom JSON loading
+- Node.js CLI with an ASCII tape, head position, state, and transition details at each step in both automatic and interactive modes, plus custom JSON loading
 - Configurable maximum-step limit to prevent unlimited execution
-- Regression tests for expected outputs, input validation, reset, and step limits
 
 ## Setup
 
-**Requirements:** A modern web browser and Node.js for CLI/tests. No external npm dependencies are required for the engine.
+Run these commands from the project root.
 
-1. Download or clone the complete project folder.
-2. Keep `index.html`, `presets.json`, `package.json`, `CSS/`, `JS/`, and `CLI/` in their original relative locations.
-3. For the web interface, open `index.html` in a browser. If browser security blocks loading local JSON files, serve the folder with a local HTTP server, such as VS Code Live Server.
-4. For the CLI, open a terminal in the project root and run: npm run cli
-   Alternatively: `node CLI/terminal.js`.
+### Browser
+
+To run the included build locally, serve `dist/` as the web root. If Python 3 is installed, run:
+
+```sh
+python3 -m http.server --bind 127.0.0.1 --directory dist 8000
+```
+
+Open [http://localhost:8000](http://localhost:8000). The included build runs without npm packages.
+
+To develop from source, use Node.js and npm to start Vite, then open the local URL it prints.
+
+```sh
+npm ci
+npm run dev
+```
+
+### Command line
+
+The CLI uses Node.js and its built-in modules.
+
+```sh
+node CLI/terminal.js
+```
+
+Try Binary Increment with `111` to get `1000`, or Unary Multiplication with `11101111` to multiply 3 by 4 and get twelve `1`s. Multiplication uses `0` as the separator and supports nonnegative operands.
+
+## Running Tests
+
+Run `npm test` from the project root. Node's built-in test runner checks preset results, transition traces, input validation, missing transitions, and the step limit.
 
 ## Architecture
 
@@ -39,7 +63,9 @@ For this final project, we developed an interactive Turing Machine simulator in 
 TuringMachine/
 ├── index.html
 ├── package.json
-├── presets.json
+├── public/
+│   └── presets.json
+├── dist/                 # Prebuilt browser app
 ├── CSS/
 │   └── styles.css
 ├── js/
@@ -47,8 +73,7 @@ TuringMachine/
 │   ├── main.js
 │   ├── visualizer.js
 │   ├── controls.js
-│   ├── jsonLoader.js
-│   
+│   └── jsonLoader.js
 └── CLI/
     └── terminal.js
 ```

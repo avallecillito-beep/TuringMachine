@@ -18,6 +18,7 @@ const machineOptions = document.querySelectorAll(
 );
 
 const inputString = document.getElementById("input_string");
+const inputExample = document.getElementById("input-example");
 
 async function loadPresets() {
 
@@ -180,7 +181,9 @@ async function main() {
 
             const selected = getSelectedMachine();
 
-            inputString.value = defaultInputs[selected];
+            const defaultInput = defaultInputs[selected];
+            inputString.value = defaultInput;
+            inputExample.textContent = `Example: ${defaultInput}`;
 
             initializeMachine();
 

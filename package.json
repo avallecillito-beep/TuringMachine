@@ -6,7 +6,7 @@
     "dev": "vite --host 0.0.0.0",
     "build": "vite build",
     "preview": "vite preview",
-    "test": "node JS/test.js",
+    "test": "node --test",
     "cli": "node CLI/terminal.js"
     },
     "devDependencies": {

@@ -53,23 +53,8 @@ function showMenu() {
 
 // Display a window around the tape head
 function displayTape(machine, radius = 8) {
-    const positions = [...machine.tape.keys()];
-
-    const minPosition = Math.min(
-        machine.head - radius,
-        ...positions,
-        0
-    );
-
-    const maxPosition = Math.max(
-        machine.head + radius,
-        ...positions,
-        0
-    );
-
-    // Keep the display compact for long tapes
-    const start = Math.max(minPosition, machine.head - radius);
-    const end = Math.min(maxPosition, machine.head + radius);
+    const start = machine.head - radius;
+    const end = machine.head + radius;
 
     const cells = [];
     const pointer = [];
@@ -104,6 +89,18 @@ function displayTransition(entry) {
     console.log(`Write:      ${entry.write}`);
     console.log(`Move:       ${entry.move}`);
     console.log(`Next state: ${entry.nextState}`);
+}
+
+function executeAndDisplayStep(machine) {
+    const entry = machine.step();
+
+    if (entry) {
+        displayTransition(entry);
+    } else if (machine.status === "Error") {
+        console.log("\nNo transition is defined for the current state and symbol.");
+    }
+
+    displayMachine(machine);
 }
 
 // Ask the user for an input string
@@ -153,15 +150,16 @@ async function askMaxSteps() {
 function runAutomatically(machine) {
     console.log("\nRunning machine...");
 
-    const result = machine.run();
+    while (!isHalted(machine)) {
+        executeAndDisplayStep(machine);
+    }
 
     console.log("\n========== EXECUTION RESULT ==========");
-    displayMachine(machine);
 
-    console.log(`\nFinal status: ${result.status}`);
+    console.log(`\nFinal status: ${machine.status}`);
     console.log(`Final tape:   ${getFinalTape(machine)}`);
-    console.log(`Total steps:  ${result.steps}`);
-    console.log(`Final state:  ${result.state}`);
+    console.log(`Total steps:  ${machine.steps}`);
+    console.log(`Final state:  ${machine.currentState}`);
 }
 
 // Execute transitions one at a time
@@ -182,17 +180,7 @@ async function runStepByStep(machine) {
             return;
         }
 
-        const entry = machine.step();
-
-        if (entry) {
-            displayTransition(entry);
-        } else if (machine.status === "Error") {
-            console.log(
-                "\nNo transition is defined for the current state and symbol."
-            );
-        }
-
-        displayMachine(machine);
+        executeAndDisplayStep(machine);
     }
 
     console.log("\n========== EXECUTION FINISHED ==========");
